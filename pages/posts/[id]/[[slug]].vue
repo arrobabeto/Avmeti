@@ -63,7 +63,7 @@
   const canonicalPath = isGermanPage ? dePath : enPath
   const canonicalUrl = `${config.public.siteUrl}${canonicalPath}`
   const title = t(post.title)
-  const description = fn.truncateText(plainLead, 160)
+  const description = fn.truncateText(plainLead, 150, "")
   const ogImage = config.public.ogImageEnabled
     ? generateOGImageUrl({
         title,

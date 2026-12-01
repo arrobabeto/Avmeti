@@ -4,10 +4,15 @@ import { useI18n } from "#i18n"
 export function useTranslate() {
   const { locale } = useI18n()
 
-  return function (text?: I18nString | Phrase) {
+  return function (text?: I18nString | string) {
     if (!text) return "..."
-    if (typeof text === "string") text = phrases[text]
-    return text[locale.value] ?? text["en"]
+    // CMS content may deliver a plain string instead of an i18n object; fall
+    // back to the raw value so a malformed payload cannot break rendering
+    if (typeof text === "string") {
+      if (!(text in phrases)) return text
+      text = phrases[text as Phrase]
+    }
+    return text[locale.value] ?? text["en"] ?? "..."
   }
 }
 

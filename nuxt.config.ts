@@ -38,24 +38,29 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-      siteName:
-        process.env.NUXT_PUBLIC_SITE_NAME ?? "Orbitype Headless CMS Template",
+      siteName: process.env.NUXT_PUBLIC_SITE_NAME ?? "AVMETI Facility Services",
+      homeTitle:
+        process.env.NUXT_PUBLIC_HOME_TITLE ??
+        "AVMETI Facility Services | Reinigung Schweiz",
       siteDescription:
         process.env.NUXT_PUBLIC_SITE_DESCRIPTION ??
-        "A production-ready starter for Orbitype-powered websites.",
-      organizationName: process.env.NUXT_PUBLIC_ORGANIZATION_NAME ?? "Orbitype",
+        "AVMETI: Partner für Unterhaltsreinigung, Hauswartung & Spezialreinigung in der Schweiz. 23+ Jahre Erfahrung. Kostenlose Offerte!",
+      organizationName:
+        process.env.NUXT_PUBLIC_ORGANIZATION_NAME ?? "AVMETI Facility Services",
       organizationLogo:
-        process.env.NUXT_PUBLIC_ORGANIZATION_LOGO ?? "/favicon.svg",
+        process.env.NUXT_PUBLIC_ORGANIZATION_LOGO ?? "/img/logo.png",
+      organizationImage:
+        process.env.NUXT_PUBLIC_ORGANIZATION_IMAGE ?? "/img/hero.png",
       defaultLocale:
         process.env.NUXT_PUBLIC_DEFAULT_LOCALE ??
         process.env.NUXT_PUBLIC_SITE_LOCALE ??
-        "en_US",
-      twitterSite: process.env.NUXT_PUBLIC_TWITTER_SITE ?? "@orbitype",
-      twitterCreator: process.env.NUXT_PUBLIC_TWITTER_CREATOR ?? "@orbitype",
+        "de_CH",
+      twitterSite: process.env.NUXT_PUBLIC_TWITTER_SITE ?? "",
+      twitterCreator: process.env.NUXT_PUBLIC_TWITTER_CREATOR ?? "",
       ogImageEnabled: process.env.NUXT_PUBLIC_OG_IMAGE_ENABLED !== "false",
       commentsEnabled: process.env.NUXT_PUBLIC_COMMENTS_ENABLED === "true",
       gtmId,
-      ogLogoPath: process.env.NUXT_PUBLIC_OG_LOGO_PATH ?? "/favicon.svg",
+      ogLogoPath: process.env.NUXT_PUBLIC_OG_LOGO_PATH ?? "/img/logo.png",
     },
   },
   nitro: {

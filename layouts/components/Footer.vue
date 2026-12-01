@@ -44,7 +44,7 @@
           />
           <p class="mt-5 max-w-xs text-sm leading-6 text-[#6b7280]">
             Über 23 Jahre Berufserfahrung in Reinigung & Facility Services für
-            Schweizer KMU.
+            Schweizer Unternehmen.
           </p>
           <p class="mt-5 text-lg font-bold text-brand-red">
             Einfach guter Service.
