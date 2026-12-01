@@ -5,6 +5,7 @@
   import SectionAboutTimeline from "~/components/sections/SectionAboutTimeline.vue"
   import SectionAboutValues from "~/components/sections/SectionAboutValues.vue"
   import { useCanonicalLinks } from "~/composables/useCanonicalLinks"
+  import { buildBreadcrumbList } from "~/utils/seo"
 
   const config = useRuntimeConfig()
   const canonicalPath = "/uber-uns"
@@ -79,12 +80,12 @@
   useSeoMeta({
     title,
     description,
-    ogTitle: `${title} | ${config.public.siteName}`,
+    ogTitle: title,
     ogDescription: description,
     ogType: "website",
     ogUrl: canonicalUrl,
     twitterCard: "summary_large_image",
-    twitterTitle: `${title} | ${config.public.siteName}`,
+    twitterTitle: title,
     twitterDescription: description,
   })
 
@@ -95,6 +96,20 @@
       dePath: `/de${canonicalPath}`,
       xDefaultPath: canonicalPath,
     }),
+    script: [
+      {
+        type: "application/ld+json",
+        innerHTML: JSON.stringify(
+          buildBreadcrumbList(
+            [
+              { name: "Home", path: "/" },
+              { name: title, path: canonicalPath },
+            ],
+            config.public.siteUrl,
+          ),
+        ),
+      },
+    ],
   })
 </script>
 

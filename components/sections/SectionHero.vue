@@ -6,14 +6,15 @@
   defineOptions({ name: "SectionHero" })
 
   const p = defineProps<{
-    title: I18nString
-    lead: I18nString
-    ctaLabel: I18nString
+    title?: I18nString | string
+    lead?: I18nString | string
+    ctaLabel?: I18nString | string
     ctaUrl?: string
-    trust: I18nString
-    image: string
+    ctaHref?: string
+    trust?: I18nString | string
+    image?: string
     badgeValue?: string
-    badgeLabel?: I18nString
+    badgeLabel?: I18nString | string
   }>()
 
   const t = useTranslate()
@@ -30,18 +31,21 @@
         >
           {{ t(title) }}
         </h1>
-        <p class="mt-7 max-w-xl text-lg leading-7 text-white/75">
+        <p v-if="lead" class="mt-7 max-w-xl text-lg leading-7 text-white/75">
           {{ t(lead) }}
         </p>
         <div class="mt-9">
           <a
-            :href="ctaUrl || '#kontakt'"
+            :href="ctaUrl || ctaHref || '#kontakt'"
             class="inline-block rounded-xl bg-white px-8 py-4 text-center text-[17px] font-bold text-brand-blue shadow-lg shadow-black/10 transition hover:bg-white/90"
           >
             {{ t(ctaLabel) }}
           </a>
         </div>
-        <div class="mt-5 flex items-center gap-2 text-sm text-white/70">
+        <div
+          v-if="trust"
+          class="mt-5 flex items-center gap-2 text-sm text-white/70"
+        >
           <span class="size-4 text-white">
             <AvIcon name="check" />
           </span>

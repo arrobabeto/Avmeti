@@ -12,6 +12,7 @@
   import { fn } from "~/functions/fn"
   import type { IPage } from "~/types/dto/IPage"
   import { generateOGImageUrl } from "~/utils/ogImageGenerator"
+  import { DESCRIPTION_MAX_CHARS, buildBreadcrumbList } from "~/utils/seo"
 
   const t = useTranslate()
   const { locale } = useI18n()
@@ -29,8 +30,13 @@
   if (!page)
     throw showError({ statusCode: 404, statusMessage: "Page not found" })
 
-  const title = fn.truncateText(t(page.title), 60)
-  const description = fn.truncateText(fn.removeHtml(t(page.lead)), 160)
+  const isHome = page.slug === "home"
+  const pageTitle = t(page.title)
+  const title = isHome ? config.public.homeTitle : pageTitle
+  const plainLead = page.lead ? fn.removeHtml(t(page.lead)) : ""
+  const description = isHome
+    ? config.public.siteDescription
+    : fn.truncateText(plainLead || pageTitle, DESCRIPTION_MAX_CHARS, "")
   const keywords = Array.isArray(page.keywords) ? page.keywords.join(", ") : ""
   const isGermanPage = route.path === "/de" || route.path.startsWith("/de/")
   const enPath = page.slug === "home" ? "/" : `/${page.slug}`
@@ -39,8 +45,8 @@
   const canonicalUrl = `${config.public.siteUrl}${canonicalPath}`
   const ogImage = config.public.ogImageEnabled
     ? generateOGImageUrl({
-        title: t(page.title),
-        description: fn.removeHtml(t(page.lead)),
+        title: isHome ? config.public.homeTitle : pageTitle,
+        description: plainLead || description,
         image: page.img,
         type: "page",
       })
@@ -51,20 +57,83 @@
     description,
     keywords,
     author: config.public.organizationName,
-    ogTitle: t(page.title),
+    ogTitle: title,
     ogDescription: description,
     ogType: "website",
     ogImage,
     ogUrl: canonicalUrl,
     ogSiteName: config.public.siteName,
-    ogLocale: locale.value === "de" ? "de_DE" : "en_US",
+    ogLocale: locale.value === "de" ? "de_CH" : "en_US",
     twitterCard: "summary_large_image",
-    twitterTitle: t(page.title),
+    twitterTitle: title,
     twitterDescription: description,
     twitterImage: ogImage,
     twitterSite: config.public.twitterSite,
     twitterCreator: config.public.twitterCreator,
   })
+
+  const jsonLdScripts: { type: string; innerHTML: string }[] = [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: title,
+        headline: title,
+        description,
+        datePublished: page.created_at,
+        dateModified: page.updated_at,
+        inLanguage: locale.value === "de" ? "de" : "en",
+        url: canonicalUrl,
+        image: {
+          "@type": "ImageObject",
+          url: ogImage,
+          width: "1200",
+          height: "630",
+        },
+        mainEntity: {
+          "@type": "Article",
+          headline: title,
+          description,
+          datePublished: page.created_at,
+          dateModified: page.updated_at,
+          keywords,
+          author: {
+            "@type": "Organization",
+            name: config.public.organizationName,
+          },
+          publisher: {
+            "@type": "Organization",
+            name: config.public.organizationName,
+            logo: {
+              "@type": "ImageObject",
+              url: config.public.organizationLogo,
+            },
+          },
+        },
+        isPartOf: {
+          "@type": "WebSite",
+          name: config.public.siteName,
+          url: config.public.siteUrl,
+        },
+      }),
+    },
+  ]
+
+  if (!isHome) {
+    jsonLdScripts.push({
+      type: "application/ld+json",
+      innerHTML: JSON.stringify(
+        buildBreadcrumbList(
+          [
+            { name: "Home", path: isGermanPage ? "/de" : "/" },
+            { name: pageTitle, path: canonicalPath },
+          ],
+          config.public.siteUrl,
+        ),
+      ),
+    })
+  }
 
   useHead({
     ...page.head,
@@ -74,53 +143,7 @@
       dePath,
       xDefaultPath: enPath,
     }),
-    script: [
-      {
-        type: "application/ld+json",
-        innerHTML: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: t(page.title),
-          headline: t(page.title),
-          description,
-          datePublished: page.created_at,
-          dateModified: page.updated_at,
-          inLanguage: locale.value === "de" ? "de" : "en",
-          url: canonicalUrl,
-          image: {
-            "@type": "ImageObject",
-            url: ogImage,
-            width: "1200",
-            height: "630",
-          },
-          mainEntity: {
-            "@type": "Article",
-            headline: t(page.title),
-            description,
-            datePublished: page.created_at,
-            dateModified: page.updated_at,
-            keywords,
-            author: {
-              "@type": "Organization",
-              name: config.public.organizationName,
-            },
-            publisher: {
-              "@type": "Organization",
-              name: config.public.organizationName,
-              logo: {
-                "@type": "ImageObject",
-                url: config.public.organizationLogo,
-              },
-            },
-          },
-          isPartOf: {
-            "@type": "WebSite",
-            name: config.public.siteName,
-            url: config.public.siteUrl,
-          },
-        }),
-      },
-    ],
+    script: jsonLdScripts,
   })
 </script>
 

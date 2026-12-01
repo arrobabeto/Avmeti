@@ -1,13 +1,22 @@
 <script setup lang="ts">
   import { useHead, useRuntimeConfig } from "#imports"
   import { useI18n } from "#i18n"
+  import {
+    absoluteUrl,
+    buildLocalBusinessSchema,
+    formatDocumentTitle,
+  } from "~/utils/seo"
 
   const { locale } = useI18n()
   const config = useRuntimeConfig()
 
   useHead({
-    titleTemplate: (x) =>
-      x ? `${x} | ${config.public.siteName}` : config.public.siteName,
+    titleTemplate: (pageTitle) =>
+      formatDocumentTitle(
+        pageTitle,
+        config.public.siteName,
+        config.public.homeTitle,
+      ),
     htmlAttrs: {
       lang: locale.value,
       class: "h-full",
@@ -50,6 +59,18 @@
     script: [
       {
         type: "application/ld+json",
+        innerHTML: JSON.stringify(
+          buildLocalBusinessSchema({
+            siteUrl: config.public.siteUrl,
+            name: config.public.organizationName,
+            description: config.public.siteDescription,
+            logoPath: config.public.organizationLogo,
+            imagePath: config.public.organizationImage,
+          }),
+        ),
+      },
+      {
+        type: "application/ld+json",
         innerHTML: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
@@ -60,7 +81,10 @@
               url: config.public.siteUrl,
               logo: {
                 "@type": "ImageObject",
-                url: config.public.organizationLogo,
+                url: absoluteUrl(
+                  config.public.siteUrl,
+                  config.public.organizationLogo,
+                ),
               },
             },
             {
