@@ -29,15 +29,20 @@
   })
   const sent = ref(false)
   const sending = ref(false)
+  const errorMessage = ref("")
 
   async function submit() {
     sending.value = true
+    errorMessage.value = ""
     try {
       await $fetch("/api/contacts", {
         method: "POST",
         body: { ...form },
-      }).catch(() => null)
+      })
       sent.value = true
+    } catch {
+      errorMessage.value =
+        "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@avmeti.ch."
     } finally {
       sending.value = false
     }
@@ -155,6 +160,12 @@
             >
               {{ t(submitLabel) }}
             </button>
+            <p
+              v-if="errorMessage"
+              class="text-center text-sm font-semibold text-brand-red"
+            >
+              {{ errorMessage }}
+            </p>
             <p class="text-center text-xs leading-5 text-[#6b7280]">
               {{ t(disclaimer) }}
             </p>
