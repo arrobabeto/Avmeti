@@ -36,6 +36,9 @@ export default defineNuxtConfig({
     detectBrowserLanguage: false,
   },
   runtimeConfig: {
+    sendgridApiKey: process.env.SENDGRID_API_KEY ?? "",
+    sendgridFromEmail: process.env.SENDGRID_FROM_EMAIL ?? "info@avmeti.ch",
+    sendgridToEmail: process.env.SENDGRID_TO_EMAIL ?? "info@avmeti.ch",
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
       siteName: process.env.NUXT_PUBLIC_SITE_NAME ?? "AVMETI Facility Services",
