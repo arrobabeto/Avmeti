@@ -24,8 +24,8 @@
 </script>
 
 <template>
-  <section class="px-6 py-16 lg:px-12 lg:py-20">
-    <div class="mx-auto max-w-7xl">
+  <section class="px-6 py-16 lg:px-12 lg:py-20 xl:px-[120px] xl:py-[120px]">
+    <div class="mx-auto max-w-[1272px]">
       <div class="text-center">
         <h2
           class="mx-auto max-w-2xl text-3xl font-bold leading-tight text-white lg:text-[40px]"
@@ -37,7 +37,7 @@
         </p>
       </div>
 
-      <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="mt-12 grid gap-6 md:grid-cols-3 xl:mt-[96px] xl:gap-6">
         <div
           v-for="(s, i) of steps"
           :key="i"

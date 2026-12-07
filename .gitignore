@@ -12,3 +12,6 @@ node_modules
 dist
 playwright-report
 test-results
+
+# Figma vs site captures. The procedure lives in .agents/skills/design-audit.
+/design-audit/
