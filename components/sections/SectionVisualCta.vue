@@ -33,9 +33,7 @@
     <div
       class="mx-auto max-w-4xl rounded-[1.75rem] border border-white/15 bg-white/[0.08] p-8 text-center backdrop-blur-md lg:p-14"
     >
-      <span
-        class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"
-      >
+      <span class="section-pill">
         {{ t(pill) }}
       </span>
       <h2

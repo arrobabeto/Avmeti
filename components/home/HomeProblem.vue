@@ -39,11 +39,7 @@
         class="h-[462px] w-full rounded-[28px] object-cover"
       />
       <div>
-        <p
-          class="inline-flex items-center justify-center rounded-[27px] bg-white/20 px-5 py-4 text-[24px] font-bold leading-none text-white"
-        >
-          Einfach guter Service.
-        </p>
+        <p class="section-pill">Einfach guter Service.</p>
         <h2
           class="mt-8 text-3xl font-bold leading-tight text-white xl:text-[40px] xl:leading-[50px]"
         >

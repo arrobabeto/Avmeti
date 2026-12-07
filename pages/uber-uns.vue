@@ -23,7 +23,7 @@
       tone: "blue",
     },
     {
-      year: "2016–2019",
+      year: "2016-2019",
       title: "Die Ausbildung",
       text: "Ein wichtiger Meilenstein: Berat Avmeti absolviert erfolgreich die Lehre als Gebäudereiniger EFZ. Mit seinem Fachwissen und frischem Engagement bereichert er das Familienunternehmen und legt den Grundstein für die nächste Generation.",
       side: "right",
@@ -54,27 +54,47 @@
 
   const values = [
     {
-      icon: "handshake",
+      icon: "/img/icons/about-handshake.svg",
+      w: 31,
+      h: 19,
       title: "Zuverlässigkeit",
       text: "Seit über zwei Jahrzehnten stehen wir für pünktliche und verlässliche Dienstleistungen.",
     },
     {
-      icon: "medal",
+      icon: "/img/icons/about-medal.svg",
+      w: 15,
+      h: 19,
       title: "Fachkompetenz",
       text: "Mit EFZ-Ausbildung und langjähriger Praxiserfahrung garantieren wir höchste Qualität.",
     },
     {
-      icon: "heart",
+      icon: "/img/icons/about-heart.svg",
+      w: 23,
+      h: 19,
       title: "Familiäre Nähe",
       text: "Als Familienunternehmen pflegen wir persönliche und langfristige Kundenbeziehungen.",
     },
   ] as const
 
   const stats = [
-    { value: "23+", label: "Jahre Erfahrung", tone: "blue" },
-    { value: "2", label: "Generationen", tone: "red" },
-    { value: "100%", label: "Schweizer Qualität", tone: "outline-blue" },
-    { value: "1", label: "Mission: Ihr Lächeln", tone: "outline-red" },
+    {
+      value: "23+",
+      label: "Jahre Erfahrung",
+      card: "bg-brand-blue text-white",
+    },
+    { value: "2", label: "Generationen", card: "bg-brand-red text-white" },
+    {
+      value: "100%",
+      label: "Schweizer Qualität",
+      card: "border border-brand-blue bg-white text-brand-blue",
+    },
+    {
+      value: "1",
+      label: "Mission: Ihr Lächeln",
+      card: "border border-brand-red bg-white",
+      valueClass: "text-brand-red",
+      labelClass: "text-brand-blue",
+    },
   ] as const
 
   useSeoMeta({

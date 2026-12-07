@@ -54,9 +54,7 @@
         class="mt-10 grid gap-8 rounded-[1.75rem] border border-white/15 bg-white/[0.06] p-8 backdrop-blur-sm lg:grid-cols-2 lg:p-12"
       >
         <div>
-          <span
-            class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"
-          >
+          <span class="section-pill">
             {{ t(guarantee.pill) }}
           </span>
           <h3 class="mt-5 text-2xl font-bold text-white lg:text-3xl">

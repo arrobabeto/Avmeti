@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { reactive, ref } from "vue"
   import AvIcon from "~/components/common/AvIcon.vue"
+  import FigmaIcon from "~/components/home/FigmaIcon.vue"
   import { useTranslate } from "~/composables/useTranslate"
   import type { I18nString } from "~/types/util/I18nString"
 
@@ -48,8 +49,21 @@
     }
   }
 
+  const contactIcons: Record<
+    string,
+    { src: string; width: number; height: number }
+  > = {
+    phone: { src: "/img/icons/contact-phone.svg", width: 24, height: 23 },
+    mail: { src: "/img/icons/mail.svg", width: 20, height: 16 },
+    mapPin: { src: "/img/icons/pin.svg", width: 20, height: 24 },
+  }
+
+  function contactIcon(name: string) {
+    return contactIcons[name]
+  }
+
   const fieldClass =
-    "mt-1.5 w-full rounded-xl border border-brand-red/40 bg-white px-4 py-3 text-[15px] text-brand-ink outline-none transition focus:border-brand-red"
+    "mt-2 h-[60px] w-full rounded-[16px] border border-brand-red bg-white px-4 text-[16px] text-brand-ink outline-none"
 </script>
 
 <template>
@@ -59,40 +73,50 @@
   >
     <div class="mx-auto max-w-[1272px]">
       <div class="text-center">
-        <span
-          class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"
-        >
+        <span class="section-pill">
           {{ t(pill) }}
         </span>
         <h2 class="mt-5 text-3xl font-bold text-white lg:text-[40px]">
           {{ t(title) }}
         </h2>
-        <p class="mx-auto mt-4 max-w-xl text-base text-white/70">
+        <p
+          class="mx-auto mt-4 max-w-[601px] text-[18px] leading-[1.2] text-white"
+        >
           {{ t(lead) }}
         </p>
       </div>
 
-      <div class="mt-12 grid gap-8 lg:grid-cols-2">
-        <div class="space-y-4">
+      <div
+        class="mt-12 grid items-start gap-8 lg:grid-cols-2 xl:grid-cols-[586px_624px] xl:gap-[66px]"
+      >
+        <div class="flex flex-col gap-7">
           <div
             v-for="(info, i) of infos"
             :key="i"
-            class="flex gap-4 rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-sm"
+            class="flex items-center gap-[18px] rounded-[20px] border border-white/80 bg-[rgba(206,193,193,0.2)] px-5 shadow-[0_4px_35.2px_rgba(0,0,0,0.4)] xl:h-[134px]"
           >
             <span
-              class="bg-white/12 grid size-11 shrink-0 place-items-center rounded-xl p-2.5 text-white"
+              class="grid h-[49px] w-[52px] shrink-0 place-items-center rounded-[12px] bg-[rgba(206,193,193,0.35)]"
             >
-              <AvIcon :name="info.icon as any" />
+              <FigmaIcon
+                v-if="contactIcon(info.icon)"
+                :src="contactIcon(info.icon).src"
+                :width="contactIcon(info.icon).width"
+                :height="contactIcon(info.icon).height"
+              />
+              <span v-else class="block size-6 text-white">
+                <AvIcon :name="info.icon as any" />
+              </span>
             </span>
-            <div class="text-sm leading-6">
-              <h3 class="font-bold text-white">{{ t(info.title) }}</h3>
+            <div class="text-[16px] leading-normal text-white">
+              <h3 class="text-[20px] font-bold capitalize text-white">
+                {{ t(info.title) }}
+              </h3>
               <p
                 v-for="(line, li) of info.lines"
                 :key="li"
                 :class="
-                  li === info.lines.length - 1
-                    ? 'font-semibold text-white'
-                    : 'text-white/65'
+                  li === info.lines.length - 1 ? 'font-bold' : 'font-normal'
                 "
               >
                 {{ line }}
@@ -102,30 +126,26 @@
           <NuxtImg
             :src="map"
             alt="Standort Karte"
-            class="aspect-[2/1] w-full rounded-2xl object-cover"
+            class="h-[259px] w-full rounded-[20px] object-cover"
           />
         </div>
 
-        <div
-          class="rounded-[1.75rem] bg-white p-7 shadow-2xl shadow-black/20 lg:p-9"
-        >
-          <form v-if="!sent" class="space-y-4" @submit.prevent="submit">
-            <label class="block">
-              <span class="text-sm font-semibold text-brand-ink">
-                Ihr Name *
-              </span>
+        <div class="h-fit self-start rounded-[20px] bg-white p-10 text-black">
+          <form
+            v-if="!sent"
+            class="flex flex-col gap-6"
+            @submit.prevent="submit"
+          >
+            <label class="block text-[16px] font-bold leading-[1.2]">
+              Ihr Name *
               <input v-model="form.name" required :class="fieldClass" />
             </label>
-            <label class="block">
-              <span class="text-sm font-semibold text-brand-ink">
-                Firmenname
-              </span>
+            <label class="block text-[16px] font-bold leading-[1.2]">
+              Firmenname
               <input v-model="form.company" :class="fieldClass" />
             </label>
-            <label class="block">
-              <span class="text-sm font-semibold text-brand-ink">
-                E-Mail-Adresse *
-              </span>
+            <label class="block text-[16px] font-bold leading-[1.2]">
+              E-Mail-Adresse *
               <input
                 v-model="form.email"
                 type="email"
@@ -133,10 +153,8 @@
                 :class="fieldClass"
               />
             </label>
-            <label class="block">
-              <span class="text-sm font-semibold text-brand-ink">
-                Telefonnummer *
-              </span>
+            <label class="block text-[16px] font-bold leading-[1.2]">
+              Telefonnummer *
               <input
                 v-model="form.phone"
                 type="tel"
@@ -144,32 +162,31 @@
                 :class="fieldClass"
               />
             </label>
-            <label class="block">
-              <span class="text-sm font-semibold text-brand-ink">
-                Gewünschter Service *
-              </span>
+            <label class="block text-[16px] font-bold leading-[1.2]">
+              Gewünschter Service *
               <input v-model="form.service" required :class="fieldClass" />
             </label>
-            <label class="block">
-              <span class="text-sm font-semibold text-brand-ink">
-                Ihre Nachricht
-              </span>
-              <textarea v-model="form.message" rows="4" :class="fieldClass" />
+            <label class="block text-[16px] font-bold leading-[1.2]">
+              Ihre Nachricht
+              <textarea
+                v-model="form.message"
+                class="mt-2 h-[117px] w-full resize-none rounded-[16px] border border-brand-red bg-white px-4 py-3 text-[16px] text-brand-ink outline-none"
+              />
             </label>
             <button
               type="submit"
               :disabled="sending"
-              class="mx-auto mt-2 block w-auto rounded-xl bg-brand-blue px-8 py-3.5 text-center text-[16px] font-bold text-white transition hover:bg-brand-blue-dark disabled:opacity-60"
+              class="self-center rounded-[12px] bg-brand-blue px-8 py-4 text-[18px] font-bold text-white disabled:opacity-60"
             >
               {{ t(submitLabel) }}
             </button>
             <p
               v-if="errorMessage"
-              class="text-center text-sm font-semibold text-brand-red"
+              class="text-center text-[16px] font-bold text-brand-red"
             >
               {{ errorMessage }}
             </p>
-            <p class="text-center text-xs leading-5 text-[#6b7280]">
+            <p class="text-center text-[18px] leading-normal text-black">
               {{ t(disclaimer) }}
             </p>
           </form>

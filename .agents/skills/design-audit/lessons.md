@@ -41,3 +41,26 @@ Generic measurement lessons from the source audit, then the facts of this Nuxt s
 - Semantic text-layer names show up as MISSING for the whole page. That is not missing copy.
 - One Figma TEXT node can contain several fills. Metadata will not say so. Read `get_design_context` and `title-colors.mjs`.
 - A short string whose layer name is the real copy can match the wrong DOM node. A large `dy` on a CTA is unverified until a zoom crop agrees.
+
+## Product overrides
+
+These were set by hand after the audit. Apply them. Do not "fix" them back to the raw frame.
+
+1. Titles that say "KMU" in Figma stay "Unternehmen". The open comment on home frame `6:294` authorizes it. Do not restore "KMU".
+2. The nav (`layouts/components/Navigation.vue`) is `relative`. Never `sticky` or `fixed`.
+3. Desktop nav height is 80% of the Figma bar (131px → `xl:h-[105px]`). The logo scales the same way (91px → `xl:h-[73px]`). Below `xl` the bar stays `h-16`. Do not restore 131px.
+4. Only the home hero fills the viewport under that bar: `xl:h-[calc(100dvh-105px)]`, content vertically centered (`items-center`, no `xl:pt-[120px]` that pins the block to the top and leaves a hole underneath). No other section is `100vh`.
+5. Every section eyebrow that is a pill uses `.section-pill` in `assets/css/style.css` (24px, weight 700, `rgba(255,255,255,0.2)`, radius 27px, padding 16px 20px). Do not leave a `text-sm rounded-full bg-white/15` chip beside it.
+
+## Chrome the first run missed
+
+Height ±2px did not catch any of these. On every section, `get_design_context` the eyebrow, each card, each panel, the quote, and the CTA before writing classes.
+
+1. Do not invent `border-white/15` and `bg-white/[0.06]`. The recurring card is fill `rgba(206,193,193,0.2)`, border `1px solid #fff` (use `border-white/80` only when the node says 0.8), radius 20px, shadow `0 4px 35.2px rgba(0,0,0,0.4)`.
+2. A border that looks too heavy is usually that faint border on the wrong fill. Match the node's width. Some frames use `0.5px`. Do not thicken a 1px stroke to "fix" it.
+3. Testimonial cards on the gradient have no border and fill `rgba(255,255,255,0.2)`. Stars and the industry icon are frame SVGs, not a `★★★★★` string.
+4. Icons are the node's SVG, saved under `public/img/icons/` and drawn with `components/home/FigmaIcon.vue` (a plain `<img>`, so the vector stays sharp). `NuxtImg` rasterizes SVGs. Do not ship a Figma MCP asset URL. A step card's corner check is part of the frame.
+5. A photo with a filled rounded rectangle is not a `backdrop-blur` glass panel. Read the inner frame's fill and border.
+6. A form column uses `items-start` and `h-fit` so the white card is the height of its fields, not the height of the sibling column.
+7. A quote frame includes its icon, its rule, and the node's own border and fill. A generic bordered box is not that frame.
+8. After heights match, open the compare crops. If a border, shadow, pill, or icon still differs from `get_design_context`, fix it in that same run.

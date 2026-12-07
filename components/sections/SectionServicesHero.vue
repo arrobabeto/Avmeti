@@ -21,34 +21,34 @@
 <template>
   <section class="px-6 py-20 text-center lg:px-12 lg:py-28">
     <div class="mx-auto max-w-4xl">
-      <span
-        class="inline-block rounded-full bg-white/15 px-5 py-2 text-sm font-semibold text-white"
-      >
+      <span class="section-pill">
         {{ t(pill) }}
       </span>
       <h1
-        class="mx-auto mt-7 max-w-3xl text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-[56px]"
+        class="mx-auto mt-7 max-w-[840px] text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-[56px]"
       >
         {{ t(title) }}
       </h1>
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-7 text-white/75">
+      <p
+        class="mx-auto mt-6 max-w-[972px] text-[18px] leading-[30px] text-white"
+      >
         {{ t(lead) }}
       </p>
-      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-10">
         <a
           :href="ctaUrl || '#kontakt'"
-          class="rounded-xl bg-white px-8 py-4 text-[16px] font-bold text-brand-blue shadow-lg shadow-black/10 transition hover:bg-white/90"
+          class="rounded-[12px] bg-white px-8 py-4 text-[18px] font-bold text-brand-blue transition hover:bg-white/90"
         >
           {{ t(ctaLabel) }}
         </a>
         <a
           :href="phoneUrl || '#kontakt'"
-          class="rounded-xl border border-white/40 px-8 py-4 text-[16px] font-bold text-white transition hover:bg-white/10"
+          class="rounded-[12px] border border-white px-8 py-4 text-[18px] font-bold text-white transition hover:bg-white/10"
         >
           {{ t(phoneLabel) }}
         </a>
       </div>
-      <p class="mt-7 text-sm text-white/65">{{ t(trust) }}</p>
+      <p class="mt-7 text-[20px] capitalize text-white">{{ t(trust) }}</p>
     </div>
   </section>
 </template>

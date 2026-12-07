@@ -17,42 +17,48 @@
 </script>
 
 <template>
-  <section class="bg-white px-6 py-20 text-brand-ink lg:px-12">
-    <div class="mx-auto max-w-7xl">
+  <section class="bg-[#ededed] px-6 py-20 text-black lg:px-12 xl:px-[120px]">
+    <div class="mx-auto max-w-[1272px]">
       <div class="text-center">
-        <p class="text-sm font-bold uppercase tracking-wide text-brand-red">
+        <p class="text-[18px] font-bold leading-[1.2] text-brand-red">
           {{ t(eyebrow) }}
         </p>
-        <h2 class="mt-3 text-3xl font-bold text-brand-ink lg:text-[40px]">
+        <h2 class="mt-3 text-3xl font-bold text-black lg:text-[40px]">
           {{ t(title) }}
         </h2>
-        <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#6b7280]">
+        <p
+          class="mx-auto mt-4 max-w-[498px] text-[18px] leading-[1.2] text-black"
+        >
           {{ t(lead) }}
         </p>
       </div>
 
-      <div class="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4">
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <div
           v-for="(c, i) of cards"
           :key="i"
-          class="bg-soft flex flex-col items-center rounded-2xl px-5 py-9 text-center"
+          class="flex flex-col items-center justify-center gap-3 rounded-[20px] bg-white/20 px-6 pb-[41px] pt-[46px] text-center shadow-[0px_4px_35.8px_rgba(0,0,0,0.13)]"
         >
           <span
-            class="bg-icon-grad mb-5 grid size-16 place-items-center rounded-full p-4 text-white"
+            class="about-gradient-horizontal grid size-[100px] place-items-center rounded-full text-white"
           >
-            <AvIcon :name="c.icon as any" />
+            <span class="block size-9">
+              <AvIcon :name="c.icon as any" />
+            </span>
           </span>
-          <h3 class="text-lg font-bold text-brand-ink">{{ t(c.title) }}</h3>
-          <p class="mt-2 text-sm leading-5 text-[#6b7280]">{{ t(c.text) }}</p>
+          <h3 class="text-[24px] font-bold text-black">{{ t(c.title) }}</h3>
+          <p class="max-w-[215px] text-[18px] leading-[1.2] text-black">
+            {{ t(c.text) }}
+          </p>
         </div>
       </div>
 
       <div
-        class="bg-stats-grad mt-8 grid grid-cols-2 gap-6 rounded-[1.75rem] px-6 py-12 text-center text-white lg:grid-cols-4"
+        class="about-gradient-horizontal mt-8 grid grid-cols-2 gap-6 rounded-[20px] py-[61px] text-center text-white lg:grid-cols-4"
       >
         <div v-for="(s, i) of stats" :key="i">
-          <p class="text-4xl font-bold lg:text-5xl">{{ s.value }}</p>
-          <p class="mt-2 text-sm text-white/80">{{ t(s.label) }}</p>
+          <p class="text-[48px] font-bold leading-[1.14]">{{ s.value }}</p>
+          <p class="mt-2 text-[20px] capitalize">{{ t(s.label) }}</p>
         </div>
       </div>
     </div>

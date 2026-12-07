@@ -55,6 +55,21 @@ body {
   background: none;
 }
 
+/* Eyebrow used on every section. Frame 453: 24px bold, white 20%, radius 27. */
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  border-radius: 27px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 16px 20px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
 :focus {
   outline: 0 !important;
 }

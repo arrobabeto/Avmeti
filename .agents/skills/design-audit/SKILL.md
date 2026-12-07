@@ -24,6 +24,8 @@ Compare one Figma page frame against the running AVMETI site, section by section
 - Text layers may be named semantically (`Eyebrow`, `Heading`, `Action label`). `geometry.mjs` will report them MISSING. That is expected. Check type with zoom, `measure.mjs`, and `get_design_context`.
 - A heading can use two or more colours inside one Figma text node. `get_metadata` does not show fills. Read `get_design_context` for every heading. Map each run with `title-colors.mjs` to a class in `defaults.json` `titleColors`. A whole line of one colour is a class on the element. A colour change mid-line is a `<span>`. Do not flatten a split title to one colour. `SafeHtml` strips `class`, so the span belongs in the Vue template. Height and mismatch % do not catch this.
 - Capture blocks are `nav`, each section inside the innermost `<main>`, and `footer`. CMS pages nest a second `<main>` (`pages/[[slug]].vue`). `/uber-uns` wraps sections in one `div`. See lessons.md.
+- The home route renders `SectionHero` plus `components/home/*`, not `AnySection`. Other slugs still use `AnySection`. Fix the component that route actually paints.
+- Before the first edit on a page, copy `design-audit/site/<page>.png` to `design-audit/before/<page>.png`. The later recapture overwrites the site PNG. The report needs before, Figma, and after.
 
 ## Loop
 
@@ -33,7 +35,9 @@ Compare one Figma page frame against the running AVMETI site, section by section
 - [ ] Write maps/<page>.json
 - [ ] compare → geometry → zoom where a number is unclear
 - [ ] Title colour runs match Figma (title-colors.mjs vs get_design_context)
-- [ ] get_design_context on the section, then fix
+- [ ] Copy the first site capture to design-audit/before/<page>.png
+- [ ] get_design_context on every eyebrow, card, panel, quote, icon, and CTA, then fix
+- [ ] Chrome pass: pills, fills, border width, shadows, icons, form stretch (lessons.md)
 - [ ] Recapture and repeat until the stop condition holds
 - [ ] 390px capture, lint + typecheck
 - [ ] Update inventory.md and append to DESIGN-AUDIT-LOG.md
@@ -57,7 +61,7 @@ Compare one Figma page frame against the running AVMETI site, section by section
 9. **Specs.** `get_design_context` on the section node with `excludeScreenshot: true` and `skillNames: "figma-design-to-code"`. Convert to Vue and the existing tokens. Do not paste the generated React.
 10. **Recapture** the page and re-run compare and title colours.
 
-**Stop when** every section height is within ±2px of Figma, every heading colour run matches Figma, and every remaining visual difference is explained (designer comment still open, dynamic content, grid decision, or a known tool artefact in lessons.md).
+**Stop when** every section height is within ±2px of Figma, every heading colour run matches Figma, the chrome pass in lessons.md has been applied from `get_design_context` (pills, card fill, border width, shadow, icons, quote, CTA, form), and every remaining visual difference is explained (designer comment still open, dynamic content, a product override in lessons.md, or a known tool artefact). A height delta of 0 is not a finished page. The first home run stopped there and left the pills, borders, shadows, icons, quote, CTA, and form for a manual pass.
 
 ## Scripts
 
