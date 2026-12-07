@@ -58,6 +58,22 @@ Chrome aplicado desde `get_design_context`: píldora `.section-pill` en hero y c
 
 Queda fuera: la altura del nav (105 px), los glifos de la promesa (el CMS pide calendario, documento y llave, no medalla, escudo y hoja) y el FAQ, que no está en la página.
 
+## 2026-12-07 — Leistungen, secciones que faltaban
+
+Frame `45:970`. La ruta ya no pinta el CMS: `LeistungenSections` arma el hero, las 9 tarjetas, la promesa de 4, el FAQ (las seis respuestas abiertas) y el contacto de home. «KMU» del lead queda en «Unternehmen». El nav sigue en 105 px.
+
+| Sección   |   Δ | mismatch |
+| --------- | --: | -------: |
+| Nav       | −26 |     9.4% |
+| Hero      |   0 |    19.8% |
+| Servicios |   0 |     6.4% |
+| Promesa   |   0 |     3.0% |
+| FAQ       |   0 |     7.2% |
+| Contacto  |   0 |    14.4% |
+| Footer    |   0 |     5.4% |
+
+El 19.8% del hero es el salto de línea de «Unternehmen» y el gradiente de la página. El 14.4% del contacto es el mapa (foto contra el dibujo del frame) y el mismo bloque ya cerrado en home. En 390 px las secciones crecen con el contenido; no heredan la altura de escritorio.
+
 ## 2026-12-07 — AGB, pase de chrome
 
 Frame `60:4299` AGB, 1512×2541. Ruta `http://localhost:3000/agb`. Sin comentarios en el frame. El CMS pinta `SectionLegalHero` y `SectionLegalText`. No hay ceja. No se tocó el contenido de Orbitype ni `assets/css/style.css`.

@@ -8,6 +8,7 @@
     useTranslate,
   } from "#imports"
   import HomeSections from "~/components/home/HomeSections.vue"
+  import LeistungenSections from "~/components/leistungen/LeistungenSections.vue"
   import AnySection from "~/components/sections/AnySection.vue"
   import SectionHero from "~/components/sections/SectionHero.vue"
   import { useCanonicalLinks } from "~/composables/useCanonicalLinks"
@@ -33,6 +34,7 @@
     throw showError({ statusCode: 404, statusMessage: "Page not found" })
 
   const isHome = page.slug === "home"
+  const isLeistungen = page.slug === "leistungen"
   const heroSection = page.sections?.find(
     (section) => section._orbi?.component === "SectionHero",
   )
@@ -159,6 +161,7 @@
       <SectionHero v-if="heroSection" v-bind="heroSection" />
       <HomeSections />
     </template>
+    <LeistungenSections v-else-if="isLeistungen" />
     <template v-else>
       <AnySection
         v-for="(section, i) of page.sections"
