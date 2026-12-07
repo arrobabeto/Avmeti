@@ -7,15 +7,15 @@
   defineOptions({ name: "SectionServicesGrid" })
 
   defineProps<{
-    eyebrow: I18nString
-    title: I18nString
-    lead: I18nString
-    linkLabel: I18nString
+    eyebrow: I18nString | string
+    title: I18nString | string
+    lead: I18nString | string
+    linkLabel: I18nString | string
     services: {
       icon: string
-      title: I18nString
-      text: I18nString
-      features: I18nString[]
+      title: I18nString | string
+      text: I18nString | string
+      features: (I18nString | string)[]
     }[]
   }>()
 
@@ -35,6 +35,36 @@
       width: 34,
       height: 34,
     },
+    Gartenarbeiten: {
+      src: "/img/icons/service-leaf.svg",
+      width: 40,
+      height: 35,
+    },
+    Baureinigung: {
+      src: "/img/icons/service-hardhat.svg",
+      width: 36,
+      height: 27,
+    },
+    Endreinigung: {
+      src: "/img/icons/service-home.svg",
+      width: 46,
+      height: 41,
+    },
+    Grundreinigung: {
+      src: "/img/icons/service-spray.svg",
+      width: 33,
+      height: 33,
+    },
+    Lüftungsreinigung: {
+      src: "/img/icons/service-wind.svg",
+      width: 36,
+      height: 36,
+    },
+    Solaranlagenreinigung: {
+      src: "/img/icons/service-solar.svg",
+      width: 42,
+      height: 35,
+    },
     Spezialreinigung: {
       src: "/img/icons/service-star.svg",
       width: 35,
@@ -49,28 +79,32 @@
 
 <template>
   <section
-    class="bg-white px-6 py-20 text-black lg:px-12 xl:px-[120px] xl:py-[120px]"
+    class="bg-white px-6 py-20 text-black lg:px-12 xl:box-border xl:h-[1762px] xl:px-[120px] xl:pb-[80px] xl:pt-[80px]"
   >
     <div class="mx-auto max-w-[1272px]">
-      <div class="text-center">
-        <p class="text-[18px] font-bold leading-[1.2] text-brand-red">
+      <div class="mx-auto max-w-[850px] text-center xl:h-[169px]">
+        <p class="text-[18px] font-bold leading-[22px] text-brand-red">
           {{ t(eyebrow) }}
         </p>
-        <h2 class="mt-3 text-3xl font-bold text-black lg:text-[40px]">
+        <h2
+          class="mt-3 text-3xl font-bold leading-tight text-black xl:mt-6 xl:text-[40px] xl:leading-[55px]"
+        >
           {{ t(title) }}
         </h2>
         <p
-          class="mx-auto mt-4 max-w-[667px] text-[18px] leading-[1.2] text-black"
+          class="mx-auto mt-4 max-w-[667px] text-[18px] leading-[1.2] text-black xl:mt-6 xl:leading-[22px]"
         >
           {{ t(lead) }}
         </p>
       </div>
 
-      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div
+        class="mt-12 grid gap-x-6 gap-y-[38px] md:grid-cols-2 lg:grid-cols-3 xl:mt-16"
+      >
         <article
           v-for="(s, i) of services"
           :key="i"
-          class="flex flex-col rounded-[20px] border border-[#101010] bg-white py-8 pl-[42px] pr-6"
+          class="flex flex-col justify-center rounded-[20px] border border-[#101010] bg-white py-8 pl-[42px] pr-6 xl:h-[431px] xl:py-0"
         >
           <span
             class="about-gradient-horizontal grid h-[91px] w-[99px] place-items-center rounded-[16px]"
