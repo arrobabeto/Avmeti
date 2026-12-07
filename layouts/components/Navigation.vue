@@ -25,7 +25,7 @@
 
 <template>
   <nav
-    class="relative z-30 box-border h-16 border-b border-[#ececec] bg-white xl:h-[131px] xl:border-0"
+    class="relative z-30 box-border h-16 border-b border-[#ececec] bg-white xl:h-[105px] xl:border-0"
   >
     <div
       class="mx-auto flex h-full items-center justify-between gap-6 px-6 xl:px-[120px]"
@@ -34,7 +34,7 @@
         <NuxtImg
           src="/img/logo.png"
           alt="AVMETI Facility Services GmbH"
-          class="h-10 w-auto xl:h-[91px]"
+          class="h-10 w-auto xl:h-[73px]"
         />
       </NuxtLinkLocale>
 

@@ -17,7 +17,7 @@
     if (item.tone === "blue") return "bg-brand-blue text-white"
     if (item.tone === "red") return "bg-brand-red text-white"
     if (item.tone === "gradient") return "about-gradient-horizontal text-white"
-    return "border border-brand-ink bg-white text-brand-blue"
+    return "border border-black bg-white text-brand-blue"
   }
 
   function yearClass(item: TimelineItem) {
@@ -25,11 +25,17 @@
     if (item.tone === "white") return "bg-brand-blue text-white"
     return "bg-brand-red text-white"
   }
+
+  function bodyWidth(item: TimelineItem) {
+    if (item.year === "2025") return "xl:w-[445px]"
+    if (item.year === "2024") return "xl:w-[470px]"
+    return "xl:w-[441px]"
+  }
 </script>
 
 <template>
-  <div class="contents">
-    <section class="bg-white px-6 py-20 text-brand-ink xl:hidden">
+  <section class="bg-white text-brand-ink">
+    <div class="px-6 py-20 xl:hidden">
       <div class="relative mx-auto">
         <div
           class="absolute bottom-0 left-4 top-0 w-1 bg-brand-blue"
@@ -43,19 +49,19 @@
             class="relative grid min-h-[330px] grid-cols-[2rem_1fr] items-center gap-5"
           >
             <article
-              class="col-start-2 rounded-[1.25rem] px-7 py-10 text-center"
+              class="col-start-2 rounded-[20px] px-7 py-10 text-center"
               :class="cardClass(item)"
             >
               <span
-                class="mx-auto block max-w-[233px] rounded-full px-8 py-2.5 text-2xl font-bold lg:text-[30px]"
+                class="mx-auto flex h-[57px] w-[233px] max-w-full items-center justify-center rounded-[40px] text-[32px] font-bold leading-[36px]"
                 :class="yearClass(item)"
               >
                 {{ item.year }}
               </span>
-              <h2 class="mt-7 text-2xl font-bold lg:text-[30px]">
+              <h2 class="mt-7 text-2xl font-bold leading-9">
                 {{ item.title }}
               </h2>
-              <p class="mt-6 text-base leading-7 lg:text-lg">
+              <p class="mt-6 text-base leading-7">
                 {{ item.text }}
               </p>
             </article>
@@ -68,9 +74,9 @@
           </li>
         </ol>
       </div>
-    </section>
+    </div>
 
-    <section class="hidden bg-white py-20 text-brand-ink xl:block">
+    <div class="hidden py-20 xl:block">
       <div
         class="mx-auto flex max-w-[1274px] items-center justify-center gap-[30px]"
       >
@@ -78,20 +84,27 @@
           <article
             v-for="item of p.items.filter((entry) => entry.side === 'left')"
             :key="item.year"
-            class="flex w-[590px] flex-col items-center justify-center gap-6 rounded-[1.25rem] px-12 text-center"
+            class="flex w-[590px] flex-col items-end justify-center gap-6 rounded-[20px] px-12 text-right"
             :class="[
               cardClass(item),
               item.year === '2025' ? 'h-[418px]' : 'h-[359px]',
             ]"
           >
             <span
-              class="block w-[233px] rounded-full px-8 py-2.5 text-[30px] font-bold"
+              class="flex h-[57px] w-[233px] items-center justify-center rounded-[40px] text-[32px] font-bold leading-[36px]"
               :class="yearClass(item)"
             >
               {{ item.year }}
             </span>
-            <h2 class="text-[30px] font-bold">{{ item.title }}</h2>
-            <p class="text-lg leading-7">{{ item.text }}</p>
+            <h2 class="text-[32px] font-bold leading-[36px]">
+              {{ item.title }}
+            </h2>
+            <p
+              class="max-w-full text-[20px] capitalize leading-[1.25]"
+              :class="bodyWidth(item)"
+            >
+              {{ item.text }}
+            </p>
           </article>
         </div>
 
@@ -112,20 +125,27 @@
           <article
             v-for="item of p.items.filter((entry) => entry.side === 'right')"
             :key="item.year"
-            class="flex h-[359px] w-[590px] flex-col items-center justify-center gap-6 rounded-[1.25rem] px-12 text-center"
+            class="flex h-[359px] w-[590px] flex-col items-start justify-center gap-6 rounded-[20px] px-12 text-left"
             :class="cardClass(item)"
           >
             <span
-              class="block w-[233px] rounded-full px-8 py-2.5 text-[30px] font-bold"
+              class="flex h-[57px] w-[233px] items-center justify-center rounded-[40px] text-[32px] font-bold leading-[36px]"
               :class="yearClass(item)"
             >
               {{ item.year }}
             </span>
-            <h2 class="text-[30px] font-bold">{{ item.title }}</h2>
-            <p class="text-lg leading-7">{{ item.text }}</p>
+            <h2 class="text-[32px] font-bold leading-[36px]">
+              {{ item.title }}
+            </h2>
+            <p
+              class="max-w-full text-[20px] capitalize leading-[1.25]"
+              :class="bodyWidth(item)"
+            >
+              {{ item.text }}
+            </p>
           </article>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </template>

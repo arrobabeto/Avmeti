@@ -30,9 +30,7 @@
       />
 
       <div>
-        <span
-          class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"
-        >
+        <span class="section-pill">
           {{ t(pill) }}
         </span>
         <h2

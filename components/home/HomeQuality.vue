@@ -59,15 +59,11 @@
 
 <template>
   <section
-    class="px-6 py-16 xl:box-border xl:h-[1725px] xl:px-[120px] xl:pt-[80px]"
+    class="px-6 py-16 xl:box-border xl:min-h-[1725px] xl:px-[120px] xl:pt-[80px]"
   >
     <div class="mx-auto w-full max-w-[1272px]">
-      <div class="text-center xl:h-[171px]">
-        <span
-          class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"
-        >
-          Qualitätsversprechen
-        </span>
+      <div class="text-center xl:min-h-[171px]">
+        <span class="section-pill">Qualitätsversprechen</span>
         <h2 class="mt-6 text-3xl font-bold text-white xl:text-[44px]">
           Qualitätssiegel & Garantien
         </h2>
@@ -95,11 +91,7 @@
         class="mt-10 flex flex-col items-center gap-10 rounded-[40px] border border-white bg-[rgba(206,193,193,0.2)] px-8 py-10 text-center xl:mt-[64px] xl:h-[556px] xl:justify-center xl:gap-16 xl:px-20 xl:py-10"
       >
         <div class="flex max-w-[780px] flex-col items-center gap-4">
-          <span
-            class="inline-flex items-center justify-center rounded-[27px] bg-white/20 px-5 py-4 text-[24px] font-bold uppercase leading-none text-white"
-          >
-            Vertrauenssignal
-          </span>
+          <span class="section-pill uppercase">Vertrauenssignal</span>
           <h3 class="text-[32px] font-bold leading-9 text-white">
             Vorher/Nachher-Dokumentation
           </h3>

@@ -31,9 +31,7 @@
   <section class="px-6 py-16 lg:px-12 lg:py-20">
     <div class="mx-auto max-w-7xl">
       <div class="text-center">
-        <span
-          class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"
-        >
+        <span class="section-pill">
           {{ t(pill) }}
         </span>
         <h2 class="mt-5 text-3xl font-bold text-white lg:text-[40px]">
@@ -63,9 +61,7 @@
       <div
         class="mt-10 rounded-[1.75rem] border border-white/15 bg-white/[0.06] p-8 text-center backdrop-blur-sm lg:p-12"
       >
-        <span
-          class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"
-        >
+        <span class="section-pill">
           {{ t(trustSignal.pill) }}
         </span>
         <h3 class="mt-5 text-2xl font-bold text-white">

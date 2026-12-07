@@ -4,6 +4,7 @@
   "canvasId": "6:65",
   "canvasName": "01. Website",
   "titleColors": {
+    "rgb(0, 0, 0)": "text-black",
     "rgb(1, 1, 1)": "text-brand-ink",
     "rgb(188, 27, 25)": "text-brand-red",
     "rgb(197, 29, 24)": "text-brand-red-dark",

@@ -31,11 +31,7 @@
       class="relative mx-auto flex w-full max-w-[1037px] flex-col items-center gap-10 rounded-[20px] border border-white bg-[rgba(206,193,193,0.2)] px-6 py-12 text-center xl:mt-[80px] xl:h-[927px] xl:gap-16 xl:py-20"
     >
       <div class="flex max-w-[821px] flex-col items-center gap-4">
-        <p
-          class="inline-flex items-center justify-center rounded-[27px] bg-white/20 px-5 py-4 text-[24px] font-bold leading-none text-white"
-        >
-          Bereit für einfach guten Service?
-        </p>
+        <p class="section-pill">Bereit für einfach guten Service?</p>
         <h2
           class="text-[32px] font-bold leading-[1.14] text-white xl:text-[48px]"
         >

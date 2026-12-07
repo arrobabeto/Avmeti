@@ -75,11 +75,7 @@
         class="mt-10 grid items-start gap-8 rounded-[20px] border border-white bg-[rgba(206,193,193,0.2)] p-8 lg:grid-cols-[402px_1fr] xl:mt-[96px] xl:h-[380px] xl:gap-[137px] xl:p-10"
       >
         <div class="flex flex-col gap-5">
-          <span
-            class="inline-flex w-fit items-center justify-center rounded-[27px] bg-white/20 px-5 py-4 text-[24px] font-bold leading-none text-white"
-          >
-            Unsere Garantien
-          </span>
+          <span class="section-pill">Unsere Garantien</span>
           <h3 class="text-[32px] font-bold leading-9 text-white">
             Wir stehen zu unserem Wort
           </h3>

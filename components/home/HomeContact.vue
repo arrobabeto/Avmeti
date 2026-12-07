@@ -72,11 +72,7 @@
   >
     <div class="mx-auto w-full max-w-[1272px]">
       <div class="text-center xl:h-[193px]">
-        <span
-          class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"
-        >
-          Kontaktieren Sie uns
-        </span>
+        <span class="section-pill">Kontaktieren Sie uns</span>
         <h2 class="mt-5 text-3xl font-bold text-white xl:text-[44px]">
           Bereit für professionellen Service?
         </h2>

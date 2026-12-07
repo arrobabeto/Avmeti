@@ -22,7 +22,7 @@
 
 <template>
   <section
-    class="bg-band-sharp flex h-[calc(100vh-4rem)] items-center px-6 lg:px-12 xl:h-[725px] xl:items-start xl:px-[120px] xl:pt-[120px]"
+    class="bg-band-sharp flex h-[calc(100dvh-4rem)] items-center px-6 lg:px-12 xl:h-[calc(100dvh-105px)] xl:px-[120px]"
   >
     <div
       class="mx-auto grid w-full max-w-[1272px] items-center gap-12 lg:grid-cols-[1fr_1.05fr] xl:grid-cols-[602px_624px] xl:gap-[46px]"

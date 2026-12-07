@@ -32,11 +32,7 @@
   >
     <div class="mx-auto w-full max-w-[1272px] text-center">
       <div class="xl:h-[277px]">
-        <span
-          class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"
-        >
-          Unsere Überzeugung
-        </span>
+        <span class="section-pill">Unsere Überzeugung</span>
         <h2
           class="mx-auto mt-6 max-w-[1050px] text-3xl font-bold leading-tight text-white xl:text-[44px] xl:leading-[55px]"
         >
