@@ -113,3 +113,109 @@ th {
 ::-webkit-scrollbar-thumb {
   @apply bg-gray-700;
 }
+
+/* Per-section washes from the home frame. Desktop only, so the phone
+   page keeps the single layout gradient. */
+@media (min-width: 1280px) {
+  .bg-band-sharp {
+    background: linear-gradient(
+      90deg,
+      #bc1b19 0%,
+      #a01e24 10%,
+      #852230 20%,
+      #68233a 30%,
+      #4c2645 40%,
+      #302950 50%,
+      #292952 60%,
+      #242a55 70%,
+      #1d2b58 80%,
+      #172b5a 90%,
+      #102b5c 100%
+    );
+  }
+
+  .bg-band-stats {
+    background: linear-gradient(
+      90deg,
+      #bc1b19 0%,
+      #bc1b19 10%,
+      #ac1e21 20%,
+      #951f28 30%,
+      #802131 40%,
+      #6a2339 50%,
+      #542440 60%,
+      #40274a 70%,
+      #2f2a52 80%,
+      #2a2a52 90%,
+      #262b55 100%
+    );
+  }
+
+  .bg-band-belief {
+    background: linear-gradient(
+      90deg,
+      #bb1a18 0%,
+      #bc1b19 10%,
+      #b11b1c 20%,
+      #a01e24 30%,
+      #8d202c 40%,
+      #792233 50%,
+      #67243b 60%,
+      #552643 70%,
+      #41284a 80%,
+      #302950 90%,
+      #2b2952 100%
+    );
+  }
+
+  .bg-band-steps {
+    background: linear-gradient(
+      90deg,
+      #bb1a18 0%,
+      #bd1c1a 10%,
+      #bc1b19 20%,
+      #bb1b1a 30%,
+      #ac1d20 40%,
+      #9b1d25 50%,
+      #8b1f2b 60%,
+      #7d2132 70%,
+      #6e2439 80%,
+      #5e243e 90%,
+      #4f2745 100%
+    );
+  }
+
+  .bg-band-why {
+    background: linear-gradient(
+      90deg,
+      #b81a19 0%,
+      #a71c20 10%,
+      #981f27 20%,
+      #87202e 30%,
+      #762235 40%,
+      #64233a 50%,
+      #542542 60%,
+      #442849 70%,
+      #32284e 80%,
+      #2e2951 90%,
+      #2a2951 100%
+    );
+  }
+
+  .bg-band-contact {
+    background: linear-gradient(
+      90deg,
+      #86202e 0%,
+      #7e2131 10%,
+      #772234 20%,
+      #712438 30%,
+      #69233a 40%,
+      #63253d 50%,
+      #5a243e 60%,
+      #532542 70%,
+      #4d2746 80%,
+      #452748 90%,
+      #3d274a 100%
+    );
+  }
+}

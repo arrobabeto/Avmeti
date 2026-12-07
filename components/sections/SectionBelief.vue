@@ -17,8 +17,8 @@
 </script>
 
 <template>
-  <section class="px-6 py-16 lg:px-12 lg:py-20">
-    <div class="mx-auto max-w-6xl">
+  <section class="px-6 py-16 lg:px-12 lg:py-20 xl:px-[120px] xl:py-[120px]">
+    <div class="mx-auto max-w-[1272px]">
       <div class="text-center">
         <span
           class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white"

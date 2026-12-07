@@ -21,8 +21,8 @@
 </script>
 
 <template>
-  <section class="px-6 py-16 lg:px-12 lg:py-20">
-    <div class="mx-auto max-w-7xl">
+  <section class="px-6 py-16 lg:px-12 lg:py-20 xl:px-[120px] xl:py-[120px]">
+    <div class="mx-auto max-w-[1272px]">
       <div class="text-center">
         <h2
           class="mx-auto max-w-2xl text-3xl font-bold leading-tight text-white lg:text-[40px]"

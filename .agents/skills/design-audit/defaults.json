@@ -1,0 +1,18 @@
+{
+  "viewport": 1512,
+  "mobile": 390,
+  "canvasId": "6:65",
+  "canvasName": "01. Website",
+  "titleColors": {
+    "rgb(1, 1, 1)": "text-brand-ink",
+    "rgb(188, 27, 25)": "text-brand-red",
+    "rgb(197, 29, 24)": "text-brand-red-dark",
+    "rgb(17, 44, 93)": "text-brand-blue",
+    "rgb(14, 31, 68)": "text-brand-blue-dark",
+    "rgb(48, 41, 80)": "text-brand-violet",
+    "rgb(255, 255, 255)": "text-white",
+    "rgb(107, 114, 128)": "text-gray-500",
+    "rgb(156, 163, 175)": "text-gray-400",
+    "rgb(244, 245, 247)": "bg-soft"
+  }
+}

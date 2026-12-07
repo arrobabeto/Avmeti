@@ -7,7 +7,9 @@
     useRuntimeConfig,
     useTranslate,
   } from "#imports"
+  import HomeSections from "~/components/home/HomeSections.vue"
   import AnySection from "~/components/sections/AnySection.vue"
+  import SectionHero from "~/components/sections/SectionHero.vue"
   import { useCanonicalLinks } from "~/composables/useCanonicalLinks"
   import { fn } from "~/functions/fn"
   import type { IPage } from "~/types/dto/IPage"
@@ -31,6 +33,9 @@
     throw showError({ statusCode: 404, statusMessage: "Page not found" })
 
   const isHome = page.slug === "home"
+  const heroSection = page.sections?.find(
+    (section) => section._orbi?.component === "SectionHero",
+  )
   const pageTitle = t(page.title)
   const title = isHome ? config.public.homeTitle : pageTitle
   const plainLead = page.lead ? fn.removeHtml(t(page.lead)) : ""
@@ -150,10 +155,16 @@
 <template>
   <main v-if="page">
     <span class="sr-only">{{ t(page.title) }}</span>
-    <AnySection
-      v-for="(section, i) of page.sections"
-      :key="i"
-      :data="section"
-    />
+    <template v-if="isHome">
+      <SectionHero v-if="heroSection" v-bind="heroSection" />
+      <HomeSections />
+    </template>
+    <template v-else>
+      <AnySection
+        v-for="(section, i) of page.sections"
+        :key="i"
+        :data="section"
+      />
+    </template>
   </main>
 </template>

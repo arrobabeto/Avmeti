@@ -22,8 +22,10 @@
 </script>
 
 <template>
-  <section class="bg-white px-6 py-20 text-brand-ink lg:px-12">
-    <div class="mx-auto max-w-7xl">
+  <section
+    class="bg-white px-6 py-20 text-brand-ink lg:px-12 xl:px-[120px] xl:py-[120px]"
+  >
+    <div class="mx-auto max-w-[1272px]">
       <div class="text-center">
         <p class="text-sm font-bold uppercase tracking-wide text-brand-red">
           {{ t(eyebrow) }}

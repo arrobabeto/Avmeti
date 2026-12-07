@@ -25,25 +25,25 @@
 
 <template>
   <nav
-    class="sticky top-0 z-30 border-b border-[#ececec] bg-white/95 backdrop-blur"
+    class="relative z-30 box-border h-16 border-b border-[#ececec] bg-white xl:h-[131px] xl:border-0"
   >
     <div
-      class="mx-auto flex items-center justify-between gap-6 px-6 py-4 xl:px-[120px] xl:py-5"
+      class="mx-auto flex h-full items-center justify-between gap-6 px-6 xl:px-[120px]"
     >
       <NuxtLinkLocale :to="homeTarget" class="shrink-0">
         <NuxtImg
           src="/img/logo.png"
           alt="AVMETI Facility Services GmbH"
-          class="h-9 w-auto sm:h-10 xl:h-[91.48px]"
+          class="h-10 w-auto xl:h-[91px]"
         />
       </NuxtLinkLocale>
 
-      <div class="hidden items-center gap-9 md:flex">
+      <div class="hidden items-center gap-9 md:flex xl:gap-16">
         <NuxtLinkLocale
           v-for="l of links"
           :key="l.path"
           :to="l.to"
-          class="text-[17px] font-medium text-[#374862] transition hover:text-brand-blue"
+          class="text-[17px] font-medium text-[#374862] transition hover:text-brand-blue xl:text-[18px] xl:font-normal xl:text-brand-ink"
           :class="route.path === l.path ? 'text-brand-blue' : ''"
         >
           {{ t(l.name) }}
@@ -51,7 +51,7 @@
 
         <NuxtLinkLocale
           :to="contactTarget"
-          class="rounded-xl bg-brand-blue px-7 py-3 text-[16px] font-bold text-white transition hover:bg-brand-blue-dark"
+          class="rounded-xl bg-brand-blue px-7 py-3 text-[16px] font-bold text-white transition hover:bg-brand-blue-dark xl:px-8 xl:py-4"
         >
           Termin vereinbaren
         </NuxtLinkLocale>
@@ -68,7 +68,7 @@
 
     <div
       v-if="open"
-      class="border-t border-[#ececec] bg-white px-6 py-4 md:hidden"
+      class="absolute inset-x-0 top-full border-t border-[#ececec] bg-white px-6 py-4 md:hidden"
     >
       <div class="flex flex-col gap-3">
         <NuxtLinkLocale

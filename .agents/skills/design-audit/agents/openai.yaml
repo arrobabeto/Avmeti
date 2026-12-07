@@ -1,0 +1,6 @@
+display_name: "Design fidelity audit"
+short_description: "Compare Figma frames against the running AVMETI site and fix the layout"
+brand_color: "#BC1B19"
+default_prompt: "Audit the next unaudited page against its Figma frame, section by section."
+policy:
+  allow_implicit_invocation: true
