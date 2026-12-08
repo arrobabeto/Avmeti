@@ -52,8 +52,25 @@
         href: "/manifest.json",
       },
       {
+        rel: "icon",
+        href: "/favicon.ico",
+        sizes: "48x48",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        href: "/favicon-32x32.png",
+        sizes: "32x32",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        href: "/favicon-16x16.png",
+        sizes: "16x16",
+      },
+      {
         rel: "apple-touch-icon",
-        href: config.public.organizationLogo,
+        href: "/apple-touch-icon.png",
       },
     ],
     script: [
@@ -108,7 +125,6 @@
 <template>
   <!--eslint-disable vue/no-multiple-template-root-->
   <Head>
-    <Link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Link rel="preconnect" href="https://fonts.googleapis.com" />
     <Link
       rel="preconnect"
